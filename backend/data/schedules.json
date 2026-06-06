@@ -1,0 +1,67 @@
+[
+  {
+    "id": "sch-001",
+    "zone": "North Zone",
+    "dayOfWeek": "Monday",
+    "startTime": "06:00",
+    "wasteTypes": [
+      "Biodegradable",
+      "Residual"
+    ],
+    "notes": "Place bins outside before 6:00 AM."
+  },
+  {
+    "id": "sch-002",
+    "zone": "North Zone",
+    "dayOfWeek": "Thursday",
+    "startTime": "07:00",
+    "wasteTypes": [
+      "Recyclable"
+    ],
+    "notes": "Clean and separate recyclable materials."
+  },
+  {
+    "id": "sch-003",
+    "zone": "South Zone",
+    "dayOfWeek": "Tuesday",
+    "startTime": "06:30",
+    "wasteTypes": [
+      "Biodegradable",
+      "Residual"
+    ],
+    "notes": "Secure bags before pickup."
+  },
+  {
+    "id": "sch-004",
+    "zone": "South Zone",
+    "dayOfWeek": "Friday",
+    "startTime": "07:00",
+    "wasteTypes": [
+      "Recyclable",
+      "Bulky Waste"
+    ],
+    "notes": "Bulky waste requires prior request approval."
+  },
+  {
+    "id": "sch-005",
+    "zone": "East Zone",
+    "dayOfWeek": "Wednesday",
+    "startTime": "06:00",
+    "wasteTypes": [
+      "Biodegradable",
+      "Residual"
+    ],
+    "notes": "Only sealed containers allowed."
+  },
+  {
+    "id": "sch-006",
+    "zone": "West Zone",
+    "dayOfWeek": "Saturday",
+    "startTime": "08:00",
+    "wasteTypes": [
+      "Recyclable",
+      "Residual"
+    ],
+    "notes": "Community collection point beside barangay hall."
+  }
+]

@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco Tracking System - Standalone HTML</title>
+    <style>
+      :root {
+        --bg: #edf6ef;
+        --panel: rgba(255, 255, 255, 0.9);
+        --text: #173126;
+        --muted: #5d7467;
+        --line: rgba(23, 83, 56, 0.14);
+        --accent: #2f7d57;
+        --accent-deep: #194c37;
+        --accent-soft: #ddf1e5;
+        --warning: #8b6a15;
+        --warning-soft: #f3e8bf;
+        --shadow: 0 24px 60px rgba(17, 71, 54, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(73, 166, 109, 0.14), transparent 22%),
+          radial-gradient(circle at right top, rgba(25, 76, 55, 0.12), transparent 20%),
+          linear-gradient(180deg, #f8fcf8 0%, var(--bg) 100%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .shell {
+        width: min(1140px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      .hero {
+        padding: 1rem 0 3rem;
+        background:
+          radial-gradient(circle at top right, rgba(145, 219, 172, 0.24), transparent 22%),
+          linear-gradient(135deg, rgba(17, 71, 54, 0.97), rgba(47, 125, 87, 0.9));
+        color: #f6fbf7;
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 1rem;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 700;
+      }
+
+      .brand-mark {
+        display: inline-grid;
+        place-items: center;
+        width: 2.3rem;
+        height: 2.3rem;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(240, 255, 245, 0.95), rgba(184, 236, 200, 0.7));
+        color: var(--accent-deep);
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+      }
+
+      .nav-link {
+        padding: 0.65rem 0.95rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .hero-grid,
+      .dashboard-grid,
+      .two-column,
+      .form-grid,
+      .section-grid,
+      .support-grid {
+        display: grid;
+        gap: 1.2rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.85fr;
+        align-items: center;
+        padding: 2.6rem 0 0;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+
+      .two-column,
+      .support-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .full-span {
+        grid-column: 1 / -1;
+      }
+
+      .page {
+        padding: 1.8rem 0 3rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 0.78rem;
+        font-weight: 700;
+        opacity: 0.84;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin-top: 0;
+        font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 4.6vw, 4rem);
+        line-height: 1;
+      }
+
+      .hero-copy,
+      .muted {
+        color: var(--muted);
+      }
+
+      .hero-copy {
+        color: rgba(246, 251, 247, 0.88);
+        line-height: 1.7;
+        max-width: 42rem;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 28px;
+        padding: 1.4rem;
+        box-shadow: var(--shadow);
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.11);
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+
+      .stat-card strong {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: 2.2rem;
+        color: var(--accent-deep);
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 999px;
+        padding: 0.9rem 1.35rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .button.primary {
+        background: linear-gradient(135deg, #9be0b0, #4ca66f);
+        color: #103122;
+      }
+
+      .button.secondary {
+        background: transparent;
+        color: var(--accent-deep);
+        border: 1px solid rgba(25, 76, 55, 0.2);
+      }
+
+      .pill-row,
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .soft-pill,
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .soft-pill {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .badge {
+        background: var(--accent-soft);
+        color: var(--accent-deep);
+      }
+
+      .badge.warn {
+        background: var(--warning-soft);
+        color: var(--warning);
+      }
+
+      .badge.pending {
+        background: #edf0c7;
+        color: #6f6514;
+      }
+
+      .badge.approved {
+        background: #d9f0df;
+        color: #1d6d3f;
+      }
+
+      .badge.completed {
+        background: #d7efe8;
+        color: #175a46;
+      }
+
+      .badge.cancelled {
+        background: #f3dfdf;
+        color: #8c3d3d;
+      }
+
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .stack-list,
+      .request-list {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .stack-item,
+      .request-row {
+        padding: 1.1rem;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.75);
+      }
+
+      .request-row {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr 0.8fr 0.95fr;
+        gap: 0.85rem;
+        align-items: center;
+      }
+
+      label {
+        display: grid;
+        gap: 0.45rem;
+        font-weight: 700;
+      }
+
+      .field-note {
+        font-size: 0.84rem;
+        line-height: 1.5;
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        padding: 0.95rem 1rem;
+        font: inherit;
+        background: #fff;
+      }
+
+      .message {
+        min-height: 1.2rem;
+        margin-top: 0.85rem;
+        font-weight: 700;
+        color: var(--accent-deep);
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .tab-button {
+        border: none;
+        border-radius: 999px;
+        padding: 0.8rem 1rem;
+        background: rgba(47, 125, 87, 0.08);
+        color: var(--accent-deep);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .tab-button.active {
+        background: linear-gradient(135deg, #9be0b0, #4ca66f);
+        color: #103122;
+      }
+
+      .tab-panel {
+        display: none;
+      }
+
+      .tab-panel.active {
+        display: block;
+      }
+
+      .number-list,
+      .feature-list {
+        margin: 0;
+        padding-left: 1.1rem;
+      }
+
+      .number-list li,
+      .feature-list li {
+        margin-bottom: 0.65rem;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 920px) {
+        .hero-grid,
+        .two-column,
+        .support-grid,
+        .form-grid,
+        .request-row {
+          grid-template-columns: 1fr;
+        }
+
+        .section-heading {
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .nav,
+        .nav-links,
+        .hero-actions,
+        .pill-row,
+        .tabs {
+          flex-direction: column;
+        }
+
+        .shell {
+          width: min(100% - 1rem, 1140px);
+        }
+
+        .button,
+        .tab-button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="shell">
+        <nav class="nav">
+          <a class="brand" href="#home">
+            <span class="brand-mark">ET</span>
+            <span>Eco Tracking System</span>
+          </a>
+          <div class="nav-links">
+            <a class="nav-link" href="#home">Home</a>
+            <a class="nav-link" href="#request">Request</a>
+            <a class="nav-link" href="#schedule">Schedule</a>
+            <a class="nav-link" href="#admin">Admin</a>
+          </div>
+        </nav>
+
+        <section class="hero-grid">
+          <div>
+            <p class="eyebrow">Standalone HTML Version</p>
+            <h1>Waste pickup made simple for residents and collectors.</h1>
+            <p class="hero-copy">
+              This is a single-file HTML version of your system. Residents can
+              submit pickup requests, check schedules, and view reminders, while
+              admin can review and update statuses.
+            </p>
+            <div class="pill-row">
+              <span class="soft-pill">One HTML file</span>
+              <span class="soft-pill">No Node.js required</span>
+              <span class="soft-pill">Uses local storage</span>
+            </div>
+            <div class="hero-actions" style="margin-top: 1.25rem;">
+              <a class="button primary" href="#request">Request Pickup</a>
+              <a class="button secondary" href="#schedule">View Schedule</a>
+            </div>
+          </div>
+
+          <aside class="card glass">
+            <p class="eyebrow">What This File Does</p>
+            <div class="stack-list">
+              <div>
+                <strong>Residents</strong>
+                <p class="hero-copy">Submit pickup forms and check collection days.</p>
+              </div>
+              <div>
+                <strong>Schedule</strong>
+                <p class="hero-copy">See zone-based garbage pickup reminders.</p>
+              </div>
+              <div>
+                <strong>Admin</strong>
+                <p class="hero-copy">Update request status in the same file.</p>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </header>
+
+    <main class="page shell" id="home">
+      <section class="dashboard-grid">
+        <article class="card stat-card">
+          <p>Total Requests</p>
+          <strong id="totalRequests">0</strong>
+        </article>
+        <article class="card stat-card">
+          <p>Pending</p>
+          <strong id="pendingRequests">0</strong>
+        </article>
+        <article class="card stat-card">
+          <p>Approved</p>
+          <strong id="approvedRequests">0</strong>
+        </article>
+        <article class="card stat-card">
+          <p>Completed</p>
+          <strong id="completedRequests">0</strong>
+        </article>
+      </section>
+
+      <section class="card" style="margin-top: 1.2rem;">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" style="color: var(--accent); opacity: 1;">System Views</p>
+            <h2>Use the sections below</h2>
+          </div>
+        </div>
+        <div class="tabs">
+          <button class="tab-button active" data-tab="request">Resident Request</button>
+          <button class="tab-button" data-tab="schedule">Collection Schedule</button>
+          <button class="tab-button" data-tab="admin">Admin Dashboard</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="request">
+          <p class="muted">Residents use this form to request garbage pickup for bulky or special waste.</p>
+        </div>
+        <div class="tab-panel" data-panel="schedule">
+          <p class="muted">Schedules help residents know when to prepare their trash by zone.</p>
+        </div>
+        <div class="tab-panel" data-panel="admin">
+          <p class="muted">Admin can review requests and update their status inside this file.</p>
+        </div>
+      </section>
+
+      <section class="two-column" style="margin-top: 1.2rem;">
+        <article class="card">
+          <div class="section-heading">
+            <h2>How It Works</h2>
+          </div>
+          <ol class="number-list">
+            <li>Residents submit a pickup request.</li>
+            <li>The request is saved in the browser using local storage.</li>
+            <li>Admin reviews the request and changes the status.</li>
+            <li>The schedule section reminds users when to prepare garbage.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <div class="section-heading">
+            <h2>Important Note</h2>
+          </div>
+          <p class="muted">
+            This standalone file is best for school projects, demos, or UI prototypes.
+            For a full multi-user system with a real database, keep using the Node.js version too.
+          </p>
+        </article>
+      </section>
+
+      <section id="request" class="card" style="margin-top: 1.2rem;">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" style="color: var(--accent); opacity: 1;">Resident Request</p>
+            <h2>Garbage Pickup Request</h2>
+          </div>
+          <span class="badge">HTML only</span>
+        </div>
+
+        <form id="pickupForm" class="form-grid">
+          <label>
+            Full Name
+            <input type="text" name="name" required />
+            <span class="field-note">Enter the resident or household owner name.</span>
+          </label>
+          <label>
+            Phone Number
+            <input type="text" name="phone" required />
+            <span class="field-note">Use an active contact number.</span>
+          </label>
+          <label class="full-span">
+            Address
+            <input type="text" name="address" required />
+            <span class="field-note">Example: Street, barangay, subdivision.</span>
+          </label>
+          <label>
+            Zone / Area
+            <select name="zone" required>
+              <option value="">Select zone</option>
+              <option>North Zone</option>
+              <option>South Zone</option>
+              <option>East Zone</option>
+              <option>West Zone</option>
+            </select>
+          </label>
+          <label>
+            Waste Type
+            <select name="wasteType" required>
+              <option value="">Select waste type</option>
+              <option>Biodegradable</option>
+              <option>Recyclable</option>
+              <option>Residual</option>
+              <option>Bulky Waste</option>
+            </select>
+          </label>
+          <label>
+            Preferred Pickup Date
+            <input type="date" name="pickupDate" required />
+            <span class="field-note">Choose your preferred collection date.</span>
+          </label>
+          <label class="full-span">
+            Notes
+            <textarea name="notes" rows="4" placeholder="Describe the waste"></textarea>
+            <span class="field-note">Example: old cabinet, boxes, separated bottles, sacks of leaves.</span>
+          </label>
+          <button class="button primary full-span" type="submit">Submit Pickup Request</button>
+        </form>
+        <p id="formMessage" class="message"></p>
+      </section>
+
+      <section id="schedule" class="support-grid" style="margin-top: 1.2rem;">
+        <article class="card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" style="color: var(--accent); opacity: 1;">Collection Schedule</p>
+              <h2>Zone Schedule</h2>
+            </div>
+            <label>
+              <span class="field-note">Filter by zone</span>
+              <select id="zoneFilter">
+                <option value="">All zones</option>
+                <option>North Zone</option>
+                <option>South Zone</option>
+                <option>East Zone</option>
+                <option>West Zone</option>
+              </select>
+            </label>
+          </div>
+          <div id="scheduleList" class="stack-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" style="color: var(--accent); opacity: 1;">Reminders</p>
+              <h2>Upcoming Notifications</h2>
+            </div>
+          </div>
+          <div id="notificationList" class="stack-list"></div>
+        </article>
+      </section>
+
+      <section id="admin" class="card" style="margin-top: 1.2rem;">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" style="color: var(--accent); opacity: 1;">Admin Dashboard</p>
+            <h2>Pickup Request Management</h2>
+          </div>
+          <button class="button secondary" id="resetDemo">Reset Demo Data</button>
+        </div>
+        <div id="requestList" class="request-list"></div>
+      </section>
+    </main>
+
+    <script>
+      const defaultSchedules = [
+        {
+          id: "sch-001",
+          zone: "North Zone",
+          dayOfWeek: "Monday",
+          startTime: "06:00",
+          wasteTypes: ["Biodegradable", "Residual"],
+          notes: "Place bins outside before 6:00 AM."
+        },
+        {
+          id: "sch-002",
+          zone: "North Zone",
+          dayOfWeek: "Thursday",
+          startTime: "07:00",
+          wasteTypes: ["Recyclable"],
+          notes: "Clean and separate recyclable materials."
+        },
+        {
+          id: "sch-003",
+          zone: "South Zone",
+          dayOfWeek: "Tuesday",
+          startTime: "06:30",
+          wasteTypes: ["Biodegradable", "Residual"],
+          notes: "Secure bags before pickup."
+        },
+        {
+          id: "sch-004",
+          zone: "South Zone",
+          dayOfWeek: "Friday",
+          startTime: "07:00",
+          wasteTypes: ["Recyclable", "Bulky Waste"],
+          notes: "Bulky waste requires prior request approval."
+        },
+        {
+          id: "sch-005",
+          zone: "East Zone",
+          dayOfWeek: "Wednesday",
+          startTime: "06:00",
+          wasteTypes: ["Biodegradable", "Residual"],
+          notes: "Only sealed containers allowed."
+        },
+        {
+          id: "sch-006",
+          zone: "West Zone",
+          dayOfWeek: "Saturday",
+          startTime: "08:00",
+          wasteTypes: ["Recyclable", "Residual"],
+          notes: "Community collection point beside barangay hall."
+        }
+      ];
+
+      const defaultRequests = [
+        {
+          id: "req-1001",
+          name: "Maria Santos",
+          phone: "09171234567",
+          address: "Block 6, Green Park Homes",
+          zone: "North Zone",
+          wasteType: "Bulky Waste",
+          pickupDate: "2026-04-27",
+          notes: "Old chair and broken plastic cabinet",
+          status: "Pending",
+          createdAt: "2026-04-23T08:30:00.000Z"
+        },
+        {
+          id: "req-1002",
+          name: "Jose Rivera",
+          phone: "09179876543",
+          address: "Purok 2, Riverside",
+          zone: "South Zone",
+          wasteType: "Recyclable",
+          pickupDate: "2026-04-26",
+          notes: "Separated bottles and cardboard",
+          status: "Approved",
+          createdAt: "2026-04-22T10:15:00.000Z"
+        }
+      ];
+
+      const requestKey = "eco-tracking-requests";
+      const scheduleKey = "eco-tracking-schedules";
+      const dayIndex = {
+        Sunday: 0,
+        Monday: 1,
+        Tuesday: 2,
+        Wednesday: 3,
+        Thursday: 4,
+        Friday: 5,
+        Saturday: 6
+      };
+
+      function seedData() {
+        if (!localStorage.getItem(scheduleKey)) {
+          localStorage.setItem(scheduleKey, JSON.stringify(defaultSchedules));
+        }
+
+        if (!localStorage.getItem(requestKey)) {
+          localStorage.setItem(requestKey, JSON.stringify(defaultRequests));
+        }
+      }
+
+      function getRequests() {
+        return JSON.parse(localStorage.getItem(requestKey) || "[]");
+      }
+
+      function getSchedules() {
+        return JSON.parse(localStorage.getItem(scheduleKey) || "[]");
+      }
+
+      function saveRequests(requests) {
+        localStorage.setItem(requestKey, JSON.stringify(requests));
+      }
+
+      function createId(prefix) {
+        return prefix + "-" + Date.now();
+      }
+
+      function startOfDay(date) {
+        const copy = new Date(date);
+        copy.setHours(0, 0, 0, 0);
+        return copy;
+      }
+
+      function getNextCollectionDate(dayOfWeek, startTime) {
+        const now = new Date();
+        const next = new Date(now);
+        const targetDay = dayIndex[dayOfWeek];
+        const parts = (startTime || "06:00").split(":").map(Number);
+        next.setHours(parts[0] || 6, parts[1] || 0, 0, 0);
+        const diff = (targetDay - next.getDay() + 7) % 7;
+        next.setDate(next.getDate() + diff);
+
+        if (diff === 0 && next < now) {
+          next.setDate(next.getDate() + 7);
+        }
+
+        return next;
+      }
+
+      function formatDate(date) {
+        return new Intl.DateTimeFormat("en-US", {
+          dateStyle: "medium",
+          timeStyle: "short"
+        }).format(date);
+      }
+
+      function enrichSchedules(schedules) {
+        const now = new Date();
+
+        return schedules.map((schedule) => {
+          const nextCollectionDate = getNextCollectionDate(schedule.dayOfWeek, schedule.startTime);
+          const daysUntilCollection = Math.round(
+            (startOfDay(nextCollectionDate) - startOfDay(now)) / 86400000
+          );
+
+          return {
+            ...schedule,
+            nextCollectionLabel: formatDate(nextCollectionDate),
+            daysUntilCollection,
+            isToday: startOfDay(nextCollectionDate).getTime() === startOfDay(now).getTime()
+          };
+        }).sort((a, b) => a.daysUntilCollection - b.daysUntilCollection);
+      }
+
+      function buildNotifications(zone) {
+        const schedules = enrichSchedules(filterSchedules(zone));
+        const requests = getRequests().filter((item) => !zone || item.zone === zone);
+
+        const scheduleNotifications = schedules
+          .filter((item) => item.daysUntilCollection <= 2)
+          .map((item) => {
+            const leadText = item.daysUntilCollection === 0
+              ? "Today"
+              : item.daysUntilCollection === 1
+                ? "Tomorrow"
+                : "In " + item.daysUntilCollection + " days";
+
+            return {
+              type: "Schedule",
+              title: leadText + ": " + item.zone + " collection",
+              message: item.wasteTypes.join(", ") + " pickup starts at " + item.startTime + ". " + item.notes
+            };
+          });
+
+        const requestNotifications = requests
+          .slice()
+          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+          .slice(0, 3)
+          .map((item) => ({
+            type: "Request",
+            title: "Request " + item.status,
+            message: item.name + "'s " + item.wasteType + " pickup for " + item.pickupDate + " is currently " + item.status + "."
+          }));
+
+        return [...scheduleNotifications, ...requestNotifications];
+      }
+
+      function filterSchedules(zone) {
+        return getSchedules().filter((item) => !zone || item.zone === zone);
+      }
+
+      function getStatusClass(status) {
+        return status.toLowerCase();
+      }
+
+      function renderDashboard() {
+        const requests = getRequests();
+        document.getElementById("totalRequests").textContent = requests.length;
+        document.getElementById("pendingRequests").textContent = requests.filter((item) => item.status === "Pending").length;
+        document.getElementById("approvedRequests").textContent = requests.filter((item) => item.status === "Approved").length;
+        document.getElementById("completedRequests").textContent = requests.filter((item) => item.status === "Completed").length;
+      }
+
+      function renderSchedules() {
+        const zone = document.getElementById("zoneFilter").value;
+        const schedules = enrichSchedules(filterSchedules(zone));
+        const notifications = buildNotifications(zone);
+
+        const scheduleList = document.getElementById("scheduleList");
+        const notificationList = document.getElementById("notificationList");
+
+        scheduleList.innerHTML = schedules.length
+          ? schedules.map((item) => `
+              <article class="stack-item">
+                <div class="section-heading">
+                  <div>
+                    <span class="badge">${item.zone}</span>
+                    <h3>${item.dayOfWeek} - ${item.startTime}</h3>
+                  </div>
+                  <span class="badge ${item.isToday ? "warn" : ""}">
+                    ${item.isToday ? "Pickup Today" : "In " + item.daysUntilCollection + " day(s)"}
+                  </span>
+                </div>
+                <p>${item.wasteTypes.join(", ")}</p>
+                <p class="muted">Next pickup: ${item.nextCollectionLabel}</p>
+                <p class="muted">${item.notes}</p>
+              </article>
+            `).join("")
+          : '<p class="muted">No schedule found for the selected zone.</p>';
+
+        notificationList.innerHTML = notifications.length
+          ? notifications.map((item) => `
+              <article class="stack-item">
+                <span class="badge">${item.type}</span>
+                <h3>${item.title}</h3>
+                <p>${item.message}</p>
+              </article>
+            `).join("")
+          : '<p class="muted">No reminders yet.</p>';
+      }
+
+      function renderRequests() {
+        const requestList = document.getElementById("requestList");
+        const requests = getRequests()
+          .slice()
+          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+        requestList.innerHTML = requests.length
+          ? requests.map((item) => `
+              <article class="request-row">
+                <div>
+                  <h3>${item.name}</h3>
+                  <p>${item.address}</p>
+                  <p class="muted">${item.phone} | ${item.zone}</p>
+                </div>
+                <div>
+                  <p><strong>Waste Type:</strong> ${item.wasteType}</p>
+                  <p><strong>Pickup Date:</strong> ${item.pickupDate}</p>
+                  <p class="muted">${item.notes || "No notes"}</p>
+                </div>
+                <div>
+                  <span class="badge ${getStatusClass(item.status)}">${item.status}</span>
+                </div>
+                <div>
+                  <select data-request-id="${item.id}">
+                    <option value="Pending" ${item.status === "Pending" ? "selected" : ""}>Pending</option>
+                    <option value="Approved" ${item.status === "Approved" ? "selected" : ""}>Approved</option>
+                    <option value="Completed" ${item.status === "Completed" ? "selected" : ""}>Completed</option>
+                    <option value="Cancelled" ${item.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+                  </select>
+                  <button class="button primary" style="margin-top: 0.65rem;" data-save-id="${item.id}">Save</button>
+                </div>
+              </article>
+            `).join("")
+          : '<p class="muted">No pickup requests found.</p>';
+      }
+
+      function renderAll() {
+        renderDashboard();
+        renderSchedules();
+        renderRequests();
+      }
+
+      document.getElementById("pickupForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const payload = Object.fromEntries(formData.entries());
+        const requests = getRequests();
+
+        requests.push({
+          id: createId("req"),
+          name: payload.name.trim(),
+          phone: payload.phone.trim(),
+          address: payload.address.trim(),
+          zone: payload.zone.trim(),
+          wasteType: payload.wasteType.trim(),
+          pickupDate: payload.pickupDate.trim(),
+          notes: payload.notes.trim(),
+          status: "Pending",
+          createdAt: new Date().toISOString()
+        });
+
+        saveRequests(requests);
+        event.target.reset();
+        document.getElementById("formMessage").textContent = "Pickup request submitted successfully.";
+        renderAll();
+      });
+
+      document.getElementById("zoneFilter").addEventListener("change", renderSchedules);
+
+      document.getElementById("requestList").addEventListener("click", (event) => {
+        const saveId = event.target.getAttribute("data-save-id");
+
+        if (!saveId) {
+          return;
+        }
+
+        const select = document.querySelector('select[data-request-id="' + saveId + '"]');
+        const requests = getRequests();
+        const index = requests.findIndex((item) => item.id === saveId);
+
+        if (index === -1) {
+          return;
+        }
+
+        requests[index].status = select.value;
+        saveRequests(requests);
+        renderAll();
+      });
+
+      document.getElementById("resetDemo").addEventListener("click", () => {
+        localStorage.removeItem(requestKey);
+        localStorage.removeItem(scheduleKey);
+        seedData();
+        document.getElementById("formMessage").textContent = "Demo data has been reset.";
+        renderAll();
+      });
+
+      document.querySelectorAll(".tab-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const tab = button.getAttribute("data-tab");
+
+          document.querySelectorAll(".tab-button").forEach((item) => {
+            item.classList.toggle("active", item === button);
+          });
+
+          document.querySelectorAll(".tab-panel").forEach((panel) => {
+            panel.classList.toggle("active", panel.getAttribute("data-panel") === tab);
+          });
+        });
+      });
+
+      seedData();
+      renderAll();
+    </script>
+  </body>
+</html>

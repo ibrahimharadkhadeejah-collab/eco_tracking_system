@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <nav class="nav shell compact nav-panel page-nav">
+      <a class="brand" href="/">
+        <span class="brand-mark">ET</span>
+        <span>Eco Tracking System</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/request.html">Request Pickup</a>
+        <a class="nav-link" href="/schedule.html">Schedule</a>
+        <a class="nav-link active" href="/admin.html">Admin</a>
+        <a class="nav-link" href="/login.html">Login</a>
+      </div>
+    </nav>
+
+    <main class="shell page-grid">
+      <section class="subpage-hero">
+        <div>
+          <p class="eyebrow green">Admin Dashboard</p>
+          <h1 class="page-title">Monitor requests and keep collection work moving.</h1>
+          <p class="page-copy">
+            Review pending requests, update their status, and keep residents informed
+            about their waste pickup progress.
+          </p>
+        </div>
+        <div class="mini-card">
+          <strong>Admin focus</strong>
+          <p class="muted">Start with pending requests, approve valid pickups, and mark them complete once collection is done.</p>
+        </div>
+      </section>
+
+      <section id="adminAuthPanel" class="card hidden"></section>
+
+      <section class="dashboard-grid admin-protected">
+        <article class="card stat-card">
+          <p>Total Requests</p>
+          <strong id="adminTotalRequests">0</strong>
+        </article>
+        <article class="card stat-card">
+          <p>Pending</p>
+          <strong id="adminPendingRequests">0</strong>
+        </article>
+        <article class="card stat-card">
+          <p>Approved</p>
+          <strong id="adminApprovedRequests">0</strong>
+        </article>
+        <article class="card stat-card">
+          <p>Completed</p>
+          <strong id="adminCompletedRequests">0</strong>
+        </article>
+      </section>
+
+      <section class="two-column admin-protected">
+        <article class="card">
+          <div class="section-heading">
+            <h2>Analytics By Zone</h2>
+          </div>
+          <div id="adminZoneAnalytics" class="stack-list"></div>
+        </article>
+        <article class="card">
+          <div class="section-heading">
+            <h2>Analytics By Waste Type</h2>
+          </div>
+          <div id="adminWasteAnalytics" class="stack-list"></div>
+        </article>
+      </section>
+
+      <section class="card admin-protected">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow green">Missed Pickup Oversight</p>
+            <h2>Missed Pickup Reports</h2>
+          </div>
+        </div>
+        <div id="missedPickupTable" class="table-like"></div>
+      </section>
+
+<section class="card admin-protected">
+         <div class="section-heading">
+           <h2>Pickup Request Management</h2>
+           <p>Review resident requests and update their status.</p>
+         </div>
+
+         <div class="inline-actions full-span">
+           <button class="button secondary" id="exportRequestsBtn">Export Requests (CSV)</button>
+         </div>
+
+         <div id="requestTable" class="table-like"></div>
+       </section>
+
+      <section class="card admin-protected">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow green">Admin Schedule Tools</p>
+            <h2>Manage Collection Schedules</h2>
+          </div>
+        </div>
+
+        <form id="scheduleForm" class="form-grid">
+          <input type="hidden" id="scheduleId" />
+          <label>
+            Zone
+            <input type="text" id="scheduleZone" placeholder="North Zone" required />
+          </label>
+          <label>
+            Day Of Week
+            <select id="scheduleDay" required>
+              <option value="">Select day</option>
+              <option>Sunday</option>
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+            </select>
+          </label>
+          <label>
+            Start Time
+            <input type="time" id="scheduleStartTime" required />
+          </label>
+          <label>
+            Active Status
+            <select id="scheduleIsActive">
+              <option value="true">Active</option>
+              <option value="false">Inactive</option>
+            </select>
+          </label>
+          <label class="full-span">
+            Waste Types
+            <select id="scheduleWasteTypes" multiple size="4" required></select>
+            <span class="field-note">Hold Ctrl or Command to select multiple waste types.</span>
+          </label>
+          <label class="full-span">
+            Notes
+            <textarea id="scheduleNotes" rows="4" placeholder="Preparation notes for residents"></textarea>
+          </label>
+          <div class="inline-actions full-span">
+            <button class="button primary" type="submit">Save Schedule</button>
+            <button class="button ghost" type="button" id="scheduleReset">Clear Form</button>
+          </div>
+        </form>
+        <p id="scheduleMessage" class="message"></p>
+
+        <div id="adminScheduleList" class="stack-list"></div>
+      </section>
+
+      <section class="card admin-protected">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow green">Holiday And Delay Notices</p>
+            <h2>Manage Schedule Exceptions</h2>
+          </div>
+        </div>
+
+        <form id="exceptionForm" class="form-grid">
+          <input type="hidden" id="exceptionId" />
+          <label>
+            Zone
+            <select id="exceptionZone" required>
+              <option value="">Select zone</option>
+              <option>All Zones</option>
+              <option>North Zone</option>
+              <option>South Zone</option>
+              <option>East Zone</option>
+              <option>West Zone</option>
+            </select>
+          </label>
+          <label>
+            Exception Date
+            <input type="date" id="exceptionDate" required />
+          </label>
+          <label>
+            Exception Type
+            <select id="exceptionType" required>
+              <option value="">Select type</option>
+              <option>Holiday</option>
+              <option>Delayed</option>
+              <option>Cancelled</option>
+              <option>Special Collection</option>
+            </select>
+          </label>
+          <label>
+            Adjusted Start Time
+            <input type="time" id="exceptionTime" />
+          </label>
+          <label class="full-span">
+            Title
+            <input type="text" id="exceptionTitle" placeholder="Holiday schedule adjustment" required />
+          </label>
+          <label class="full-span">
+            Notes
+            <textarea id="exceptionNotes" rows="4" placeholder="Explain the holiday, delay, or special collection arrangement"></textarea>
+          </label>
+          <label>
+            Active Status
+            <select id="exceptionIsActive">
+              <option value="true">Active</option>
+              <option value="false">Inactive</option>
+            </select>
+          </label>
+          <div class="inline-actions full-span">
+            <button class="button primary" type="submit">Save Exception</button>
+            <button class="button ghost" type="button" id="exceptionReset">Clear Form</button>
+          </div>
+        </form>
+        <p id="exceptionMessage" class="message"></p>
+        <div id="exceptionList" class="stack-list"></div>
+      </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/admin.js"></script>
+  </body>
+</html>

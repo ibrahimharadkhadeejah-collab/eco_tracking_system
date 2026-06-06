@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Request Pickup</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <nav class="nav shell compact nav-panel page-nav">
+      <a class="brand" href="/">
+        <span class="brand-mark">ET</span>
+        <span>Eco Tracking System</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link active" href="/request.html">Request Pickup</a>
+        <a class="nav-link" href="/schedule.html">Schedule</a>
+        <a class="nav-link" href="/admin.html">Admin</a>
+        <a class="nav-link" href="/login.html">Login</a>
+      </div>
+    </nav>
+
+    <main class="shell page-grid">
+      <section class="subpage-hero">
+        <div>
+          <p class="eyebrow green">Resident Request Form</p>
+          <h1 class="page-title">Request a garbage pickup with clear, guided steps.</h1>
+          <p class="page-copy">
+            Fill in your details, choose your zone, and tell the collector what kind of waste
+            needs to be picked up.
+          </p>
+        </div>
+        <div class="mini-card">
+          <strong>Helpful reminder</strong>
+          <p class="muted">Use this form for bulky waste or special pickup concerns. For regular collection days, check the schedule page.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <h2>Garbage Pickup Request</h2>
+          <p>Residents can request a waste collection schedule here.</p>
+        </div>
+
+        <div id="requestAuthPanel" class="auth-banner hidden"></div>
+
+        <form id="pickupForm" class="form-grid">
+          <label>
+            Full Name
+            <input type="text" name="name" placeholder="Juan Dela Cruz" required />
+            <span class="field-note">Enter the full name of the resident or household owner.</span>
+          </label>
+          <label>
+            Phone Number
+            <input type="text" name="phone" placeholder="09XXXXXXXXX" required />
+            <span class="field-note">This helps the collection team contact you if needed.</span>
+          </label>
+          <label class="full-span">
+            Address
+            <input type="text" name="address" placeholder="Street, barangay, subdivision" required />
+            <span class="field-note">Provide a complete location for faster pickup.</span>
+          </label>
+          <label>
+            Zone / Area
+            <select name="zone" required>
+              <option value="">Select zone</option>
+              <option>North Zone</option>
+              <option>South Zone</option>
+              <option>East Zone</option>
+              <option>West Zone</option>
+            </select>
+          </label>
+          <label>
+            Waste Type
+            <select name="wasteType" id="wasteType" required>
+              <option value="">Loading waste types...</option>
+            </select>
+          </label>
+          <label>
+            Preferred Pickup Date
+            <input type="date" name="pickupDate" required />
+            <span class="field-note">Choose the date you want the waste to be collected.</span>
+          </label>
+          <label class="full-span">
+            Notes
+            <textarea name="notes" rows="4" placeholder="Describe the trash to be collected"></textarea>
+            <span class="field-note">Example: old chair, boxes, sacks of leaves, or separated bottles.</span>
+          </label>
+          <label class="full-span">
+            Photo Upload
+            <input type="file" id="requestPhoto" accept="image/*" />
+            <span class="field-note">Optional. Best for bulky waste requests and proof of item condition.</span>
+          </label>
+          <div id="requestPhotoPreview" class="file-preview hidden full-span"></div>
+
+          <button class="button primary full-span" type="submit">Submit Pickup Request</button>
+        </form>
+
+        <p id="formMessage" class="message"></p>
+      </section>
+
+      <section class="support-grid">
+        <aside class="card">
+          <h2>Before You Submit</h2>
+          <ul class="feature-list">
+            <li>Separate recyclable and biodegradable waste.</li>
+            <li>Bulky waste should be described clearly.</li>
+            <li>Make sure pickup dates match your availability.</li>
+          </ul>
+        </aside>
+
+        <aside class="card accent-card">
+          <h2>Need regular pickup info?</h2>
+          <p class="muted">
+            If you only need to know when garbage is collected in your area,
+            open the schedule page and select your zone.
+          </p>
+          <a class="button ghost" href="/schedule.html">Go to Schedule</a>
+        </aside>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow green">Resident Tracking</p>
+            <h2>My Pickup Requests</h2>
+          </div>
+        </div>
+        <div id="myRequestsList" class="stack-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow green">Missed Pickup Reports</p>
+            <h2>Report A Missed Collection</h2>
+          </div>
+        </div>
+        <form id="missedPickupForm" class="form-grid">
+          <label>
+            Linked Pickup Request
+            <select id="missedPickupRequestId">
+              <option value="">Optional request link</option>
+            </select>
+          </label>
+          <label>
+            Issue Type
+            <select id="missedPickupIssueType" required>
+              <option value="">Select issue</option>
+              <option>Missed Street</option>
+              <option>Partial Collection</option>
+              <option>Schedule Delay</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>
+            Report Date
+            <input type="date" id="missedPickupReportDate" required />
+          </label>
+          <label class="full-span">
+            Description
+            <textarea id="missedPickupDescription" rows="4" placeholder="Tell us what happened" required></textarea>
+          </label>
+          <button class="button primary full-span" type="submit">Submit Missed Pickup Report</button>
+        </form>
+        <p id="missedPickupMessage" class="message"></p>
+        <div id="missedPickupList" class="stack-list"></div>
+      </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/request.js"></script>
+  </body>
+</html>

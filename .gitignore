@@ -1,0 +1,8 @@
+node_modules/
+*.log
+Thumbs.db
+.env
+__pycache__/
+*.pyc
+instance/
+frontend/eco_tracking_app/web/config.js

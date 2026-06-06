@@ -1,0 +1,16 @@
+{
+  "name": "eco-tracking-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Waste pickup request and scheduling system",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "nodemailer": "^6.9.16",
+    "pg": "^8.13.1"
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "req-1001",
+    "name": "Maria Santos",
+    "phone": "09171234567",
+    "address": "Block 6, Green Park Homes",
+    "zone": "North Zone",
+    "wasteType": "Bulky Waste",
+    "pickupDate": "2026-04-27",
+    "notes": "Old chair and broken plastic cabinet",
+    "status": "Pending",
+    "createdAt": "2026-04-23T08:30:00.000Z"
+  },
+  {
+    "id": "req-1002",
+    "name": "Jose Rivera",
+    "phone": "09179876543",
+    "address": "Purok 2, Riverside",
+    "zone": "South Zone",
+    "wasteType": "Recyclable",
+    "pickupDate": "2026-04-26",
+    "notes": "Separated bottles and cardboard",
+    "status": "Approved",
+    "createdAt": "2026-04-22T10:15:00.000Z"
+  }
+]

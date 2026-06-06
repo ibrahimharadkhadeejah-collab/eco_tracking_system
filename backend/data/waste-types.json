@@ -1,0 +1,26 @@
+[
+  {
+    "id": "wt-001",
+    "name": "Biodegradable",
+    "description": "Food scraps, leaves, and compostable waste.",
+    "preparationNotes": "Use tightly sealed biodegradable bags."
+  },
+  {
+    "id": "wt-002",
+    "name": "Recyclable",
+    "description": "Plastic bottles, paper, cans, and cardboard.",
+    "preparationNotes": "Clean and dry items before pickup."
+  },
+  {
+    "id": "wt-003",
+    "name": "Residual",
+    "description": "Non-recyclable household waste.",
+    "preparationNotes": "Seal properly to avoid spills."
+  },
+  {
+    "id": "wt-004",
+    "name": "Bulky Waste",
+    "description": "Furniture, large broken items, and oversized trash.",
+    "preparationNotes": "Requires a pickup request before collection."
+  }
+]

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Eco Tracking System</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <nav class="nav shell compact nav-panel page-nav">
+      <a class="brand" href="/">
+        <span class="brand-mark">ET</span>
+        <span>Eco Tracking System</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/request.html">Request Pickup</a>
+        <a class="nav-link" href="/schedule.html">Schedule</a>
+        <a class="nav-link" href="/admin.html">Admin</a>
+        <a class="nav-link active" href="/login.html">Login</a>
+      </div>
+    </nav>
+
+    <main class="shell page-grid">
+      <section class="subpage-hero">
+        <div>
+          <p class="eyebrow green">Resident And Admin Access</p>
+          <h1 class="page-title">Sign in to manage requests and schedules.</h1>
+          <p class="page-copy">
+            Residents can log in to submit and track pickup requests. Admin users can manage requests,
+            collection schedules, and delivery notifications.
+          </p>
+        </div>
+        <div class="mini-card">
+          <strong>Demo credentials</strong>
+          <p class="muted">Admin email: <code>admin@eco.local</code></p>
+          <p class="muted">Admin password: <code>Admin123!</code></p>
+          <p class="muted">Seeded residents: <code>maria@example.com</code> or <code>jose@example.com</code></p>
+          <p class="muted">Resident password: <code>Resident123!</code></p>
+        </div>
+      </section>
+
+      <section class="auth-layout">
+        <article class="card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow green">Sign In</p>
+              <h2>Login</h2>
+            </div>
+          </div>
+          <form id="loginForm" class="form-grid">
+            <label class="full-span">
+              Email
+              <input type="email" name="email" placeholder="your@email.com" required />
+            </label>
+            <label class="full-span">
+              Password
+              <input type="password" name="password" placeholder="Enter your password" required />
+            </label>
+            <button class="button primary full-span" type="submit">Login</button>
+          </form>
+          <p id="loginMessage" class="message"></p>
+        </article>
+
+        <article class="card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow green">Resident Signup</p>
+              <h2>Create Account</h2>
+            </div>
+          </div>
+          <form id="registerForm" class="form-grid">
+            <label>
+              Full Name
+              <input type="text" name="fullName" required />
+            </label>
+            <label>
+              Phone Number
+              <input type="text" name="phone" required />
+            </label>
+            <label class="full-span">
+              Email
+              <input type="email" name="email" required />
+            </label>
+            <label class="full-span">
+              Address
+              <input type="text" name="address" required />
+            </label>
+            <label>
+              Zone
+              <select name="zone" required>
+                <option value="">Select zone</option>
+                <option>North Zone</option>
+                <option>South Zone</option>
+                <option>East Zone</option>
+                <option>West Zone</option>
+              </select>
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" required />
+            </label>
+            <button class="button primary full-span" type="submit">Create Resident Account</button>
+          </form>
+          <p id="registerMessage" class="message"></p>
+        </article>
+      </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/login.js"></script>
+  </body>
+</html>
