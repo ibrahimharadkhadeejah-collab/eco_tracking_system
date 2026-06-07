@@ -13,7 +13,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import relationship
 
-from .db import Base
+from db import Base
 
 
 class User(Base):
@@ -21,11 +21,12 @@ class User(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     full_name = Column(String(120), nullable=False)
-    phone = Column(String(30), nullable=False, unique=True)
+    phone = Column(String(30), nullable=True, unique=True)
     email = Column(String(120), nullable=False, unique=True)
     address = Column(Text, nullable=False)
     zone = Column(String(80), nullable=False)
-    password_hash = Column(Text, nullable=False)
+    password_hash = Column(Text, nullable=True)
+    google_id = Column(String(255), nullable=True, unique=True)
     role = Column(String(20), nullable=False, default="resident")
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)

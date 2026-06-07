@@ -4,8 +4,8 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
-from ..auth import get_current_user, get_db
-from ..models import (
+from auth import get_current_user, get_db
+from models import (
     CollectionSchedule,
     MissedPickupReport,
     PickupRequest,
@@ -14,8 +14,8 @@ from ..models import (
     User,
     WasteType,
 )
-from ..schemas import DashboardPayload
-from ..services import (
+from schemas import DashboardPayload
+from services import (
     enrich_schedule_payload,
     serialize_missed_report,
     serialize_request,
@@ -90,7 +90,7 @@ def dashboard(
     ]
 
     analytics = {"requestsByZone": [], "requestsByWasteType": []}
-    if current_user_obj is None or current_user_obj.role == "admin":
+    if current_user_obj is not None and current_user_obj.role == "admin":
         zone_rows = (
             db.query(User.zone, func.count(PickupRequest.id).label("count"))
             .join(PickupRequest, PickupRequest.user_id == User.id)

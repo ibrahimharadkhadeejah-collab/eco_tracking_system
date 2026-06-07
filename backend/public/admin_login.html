@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login - Eco Tracking System</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <nav class="nav shell compact nav-panel page-nav">
+      <a class="brand" href="/">
+        <span class="brand-mark">ET</span>
+        <span>Eco Tracking System</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/request.html">Request Pickup</a>
+        <a class="nav-link" href="/schedule.html">Schedule</a>
+        <a class="nav-link active" href="/admin_login.html">Admin Login</a>
+        <a class="nav-link" href="/login.html">Resident Login</a>
+      </div>
+    </nav>
+
+    <main class="shell page-grid">
+      <section class="subpage-hero">
+        <div>
+          <p class="eyebrow green">Admin Access Only</p>
+          <h1 class="page-title">Sign in to manage requests and schedules.</h1>
+          <p class="page-copy">
+            Use the admin login to access the dashboard for request handling, schedule management,
+            and missed pickup oversight.
+          </p>
+        </div>
+        <div class="mini-card">
+          <strong>Demo credentials</strong>
+          <p class="muted">Admin email: <code>admin@eco.local</code></p>
+          <p class="muted">Admin password: <code>Admin123!</code></p>
+        </div>
+      </section>
+
+      <section class="auth-layout">
+        <article class="card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow green">Admin Sign In</p>
+              <h2>Admin Login</h2>
+            </div>
+          </div>
+          <form id="adminLoginForm" class="form-grid">
+            <label class="full-span">
+              Email
+              <input type="email" name="email" placeholder="admin@eco.local" required />
+            </label>
+            <label class="full-span">
+              Password
+              <input type="password" name="password" placeholder="Enter your password" required />
+            </label>
+            <button class="button primary full-span" type="submit">Login</button>
+          </form>
+          <p id="adminLoginMessage" class="message"></p>
+        </article>
+      </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/admin_login.js"></script>
+  </body>
+</html>

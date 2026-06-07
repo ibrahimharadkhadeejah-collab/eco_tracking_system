@@ -4,17 +4,17 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from ..auth import get_current_user, get_db
-from ..models import User
-from ..schemas import (
+from auth import get_current_user, get_db
+from models import User
+from schemas import (
     AuthResponse,
     CurrentUserResponse,
     MessageResponse,
     UserLoginRequest,
     UserRegisterRequest,
 )
-from ..security import create_gw_token, hash_password, verify_password
-from ..services import serialize_user
+from security import create_gw_token, hash_password, verify_password
+from services import serialize_user
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 

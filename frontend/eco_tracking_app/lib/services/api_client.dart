@@ -33,11 +33,37 @@ class ApiClient {
     _gwToken = token;
   }
 
-  Future<dynamic> get(String path) async {
+  Future<dynamic> _request(
+    String method,
+    String path, [
+    Map<String, dynamic>? body,
+  ]) async {
     try {
-      final response = await _client
-          .get(Uri.parse('$baseUrl$path'), headers: _headers())
-          .timeout(timeout);
+      final uri = Uri.parse('$baseUrl$path');
+      final headers = _headers();
+
+      late http.Response response;
+      switch (method) {
+        case 'GET':
+          response = await _client.get(uri, headers: headers).timeout(timeout);
+          break;
+        case 'POST':
+          response = await _client
+              .post(uri, headers: headers, body: jsonEncode(body))
+              .timeout(timeout);
+          break;
+        case 'PATCH':
+          response = await _client
+              .patch(uri, headers: headers, body: jsonEncode(body))
+              .timeout(timeout);
+          break;
+        case 'DELETE':
+          response =
+              await _client.delete(uri, headers: headers).timeout(timeout);
+          break;
+        default:
+          throw ApiException('Unsupported HTTP method: $method', 0);
+      }
       return _handleResponse(response);
     } on SocketException {
       throw ApiException('Failed to connect to server. Is it running?', 0);
@@ -46,62 +72,16 @@ class ApiClient {
     } on ApiException {
       rethrow;
     } catch (e) {
-      throw ApiException('Failed to connect to server. Is it running?', 0);
+      throw ApiException('Request failed: $e', 0);
     }
   }
 
-  Future<dynamic> post(String path, Map<String, dynamic> body) async {
-    try {
-      final response = await _client
-          .post(Uri.parse('$baseUrl$path'),
-              headers: _headers(), body: jsonEncode(body))
-          .timeout(timeout);
-      return _handleResponse(response);
-    } on SocketException {
-      throw ApiException('Failed to connect to server. Is it running?', 0);
-    } on HttpException {
-      throw ApiException('Failed to connect to server. Is it running?', 0);
-    } on ApiException {
-      rethrow;
-    } catch (e) {
-      throw ApiException('Failed to connect to server. Is it running?', 0);
-    }
-  }
-
-  Future<dynamic> patch(String path, Map<String, dynamic> body) async {
-    try {
-      final response = await _client
-          .patch(Uri.parse('$baseUrl$path'),
-              headers: _headers(), body: jsonEncode(body))
-          .timeout(timeout);
-      return _handleResponse(response);
-    } on SocketException {
-      throw ApiException('Failed to connect to server. Is it running?', 0);
-    } on HttpException {
-      throw ApiException('Failed to connect to server. Is it running?', 0);
-    } on ApiException {
-      rethrow;
-    } catch (e) {
-      throw ApiException('Failed to connect to server. Is it running?', 0);
-    }
-  }
-
-  Future<dynamic> delete(String path) async {
-    try {
-      final response = await _client
-          .delete(Uri.parse('$baseUrl$path'), headers: _headers())
-          .timeout(timeout);
-      return _handleResponse(response);
-    } on SocketException {
-      throw ApiException('Failed to connect to server. Is it running?', 0);
-    } on HttpException {
-      throw ApiException('Failed to connect to server. Is it running?', 0);
-    } on ApiException {
-      rethrow;
-    } catch (e) {
-      throw ApiException('Failed to connect to server. Is it running?', 0);
-    }
-  }
+  Future<dynamic> get(String path) => _request('GET', path);
+  Future<dynamic> post(String path, Map<String, dynamic> body) =>
+      _request('POST', path, body);
+  Future<dynamic> patch(String path, Map<String, dynamic> body) =>
+      _request('PATCH', path, body);
+  Future<dynamic> delete(String path) => _request('DELETE', path);
 
   Map<String, String> _headers() {
     final headers = <String, String>{
@@ -127,7 +107,7 @@ class ApiClient {
       return response.body;
     }
 
-    String message = 'Request failed';
+    String message = 'Request failed (${response.statusCode})';
     try {
       final body = jsonDecode(response.body);
       message = body['detail'] ?? body['message'] ?? message;

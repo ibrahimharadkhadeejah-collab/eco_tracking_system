@@ -10,7 +10,10 @@ logger = logging.getLogger("eco_tracking")
 
 
 def add_middleware(app: FastAPI) -> None:
-    cors_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000")
+    cors_origins = os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://localhost:3000,http://localhost:8080",
+    )
     allow_origins = [o.strip() for o in cors_origins.split(",") if o.strip()]
 
     app.add_middleware(

@@ -78,3 +78,42 @@ uvicorn backend.main:app --reload --host 127.0.0.1 --port 3000
 
 - [Backend README](/c:/Users/lenov/EcoTrackingSystem/backend/README.md)
 - [Backend setup guide](/c:/Users/lenov/EcoTrackingSystem/backend/docs/backend-setup.md)
+
+## Run Locally (Development)
+
+Use these exact commands on Windows PowerShell to run the backend and frontend used during development.
+
+- Create and activate a Windows virtual environment (optional but recommended):
+
+```powershell
+python -m venv .venv-win
+& '.\.venv-win\Scripts\Activate.ps1'
+```
+
+- Install backend dependencies and start the FastAPI server:
+
+```powershell
+python -m pip install -r backend/requirements.txt
+& '.\.venv-win\Scripts\python.exe' -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 3000
+```
+
+- Serve the Flutter frontend in a browser (no Developer Mode required):
+
+```powershell
+cd frontend\eco_tracking_app
+flutter pub get
+flutter run -d web-server --web-hostname localhost --web-port 8080
+# then open http://localhost:8080 in your browser
+```
+
+- If the web frontend still cannot connect, make sure `CORS_ORIGINS` includes the web host (default includes `http://localhost:8080` in `.env`).
+
+- Optional: Run Flutter desktop (Windows) — requires Developer Mode / symlink support in Windows:
+
+```powershell
+# Enable Developer Mode in Windows Settings (Privacy & security → For developers)
+cd frontend\eco_tracking_app
+flutter run -d windows
+```
+
+If you want, I can add a short script to automate these steps.

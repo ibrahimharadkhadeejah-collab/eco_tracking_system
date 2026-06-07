@@ -7,9 +7,9 @@ import httpx
 from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from ..auth import require_auth
-from ..models import User
-from ..schemas import AppSchema
+from auth import require_auth
+from models import User
+from schemas import AppSchema
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 

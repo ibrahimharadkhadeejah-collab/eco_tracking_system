@@ -6,7 +6,6 @@ import '../theme/app_theme.dart';
 import '../widgets/common_widgets.dart';
 import '../providers/auth_provider.dart';
 import '../providers/dashboard_provider.dart';
-import 'login_screen.dart';
 
 class AdminScreen extends StatefulWidget {
   const AdminScreen({super.key});
@@ -149,10 +148,7 @@ class _AdminScreenState extends State<AdminScreen> {
             const Text('Sign in as an admin to manage requests.'),
             const SizedBox(height: 24),
             ElevatedButton(
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const LoginScreen()),
-              ),
+              onPressed: () => Navigator.pushReplacementNamed(context, '/'),
               child: const Text('Go to Login'),
             ),
           ],
@@ -268,7 +264,7 @@ class _AdminScreenState extends State<AdminScreen> {
                         Text('${r.zone} | ${r.wasteType} | ${r.pickupDate}'),
                         const SizedBox(height: 8),
                         DropdownButtonFormField<String>(
-                          initialValue: r.status,
+                          value: r.status,
                           decoration: const InputDecoration(
                             labelText: 'Status',
                             isDense: true,
@@ -335,7 +331,7 @@ class _AdminScreenState extends State<AdminScreen> {
                         ),
                         const SizedBox(height: 8),
                         DropdownButtonFormField<String>(
-                          initialValue: r.status,
+                          value: r.status,
                           decoration: const InputDecoration(
                             labelText: 'Status',
                             isDense: true,
@@ -382,7 +378,7 @@ class _AdminScreenState extends State<AdminScreen> {
                   ),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String>(
-                    initialValue: _scheduleDay,
+                    value: _scheduleDay,
                     decoration: const InputDecoration(labelText: 'Day Of Week'),
                     items: AppConstants.daysOfWeek
                         .map((d) => DropdownMenuItem(value: d, child: Text(d)))
@@ -453,7 +449,7 @@ class _AdminScreenState extends State<AdminScreen> {
               child: Column(
                 children: [
                   DropdownButtonFormField<String>(
-                    initialValue: _exceptionZone,
+                    value: _exceptionZone,
                     decoration: const InputDecoration(labelText: 'Zone'),
                     items: AppConstants.zones
                         .map((z) => DropdownMenuItem(value: z, child: Text(z)))
@@ -462,7 +458,7 @@ class _AdminScreenState extends State<AdminScreen> {
                   ),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String>(
-                    initialValue: _exceptionType,
+                    value: _exceptionType,
                     decoration: const InputDecoration(
                       labelText: 'Exception Type',
                     ),

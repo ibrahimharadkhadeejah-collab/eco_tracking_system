@@ -5,15 +5,15 @@ from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
-from ..auth import get_db, require_admin
-from ..models import CollectionSchedule, ScheduleWasteType, User
-from ..schemas import (
+from auth import get_db, require_admin
+from models import CollectionSchedule, ScheduleWasteType, User
+from schemas import (
     EnrichedSchedulePayload,
     ScheduleCreateRequest,
     ScheduleEnvelope,
     ScheduleUpdateRequest,
 )
-from ..services import (
+from services import (
     enrich_schedule_payload,
     resolve_waste_type_ids,
     serialize_schedule,

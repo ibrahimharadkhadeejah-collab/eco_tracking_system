@@ -5,15 +5,15 @@ from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from ..auth import get_db, require_admin
-from ..models import ScheduleException, User
-from ..schemas import (
+from auth import get_db, require_admin
+from models import ScheduleException, User
+from schemas import (
     ScheduleExceptionCreateRequest,
     ScheduleExceptionEnvelope,
     ScheduleExceptionPayload,
     ScheduleExceptionUpdateRequest,
 )
-from ..services import serialize_schedule_exception
+from services import serialize_schedule_exception
 
 router = APIRouter(prefix="/api/schedule-exceptions", tags=["Schedule Exceptions"])
 

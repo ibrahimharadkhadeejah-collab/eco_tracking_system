@@ -52,6 +52,10 @@ class UserLoginRequest(AppSchema):
     password: str
 
 
+class GoogleAuthRequest(AppSchema):
+    idToken: str = Field(..., alias="idToken")
+
+
 class WasteTypePayload(AppSchema):
     id: int
     name: str

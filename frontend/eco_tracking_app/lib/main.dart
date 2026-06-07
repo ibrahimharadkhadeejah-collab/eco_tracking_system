@@ -9,6 +9,7 @@ import 'screens/collector_screen.dart';
 import 'screens/payment_screen.dart';
 import 'screens/schedule_screen.dart';
 import 'screens/request_screen.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,14 +29,7 @@ class EcoTrackingApp extends StatelessWidget {
       child: MaterialApp(
         title: 'Eco Tracking System',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.green,
-            primary: Colors.green,
-            secondary: Colors.teal,
-          ),
-          useMaterial3: true,
-        ),
+        theme: AppTheme.theme,
         initialRoute: '/',
         routes: {
           '/': (context) => const LoginScreen(),

@@ -189,8 +189,8 @@ function renderAuthPanel(user) {
   missedPickupReportDate.value = new Date().toISOString().slice(0, 10);
 
   document.querySelector("#logoutButton").addEventListener("click", async () => {
-    await window.api.post("/api/auth/logout", {});
-    window.location.reload();
+    await window.api.logout();
+    window.location.replace("/login.html");
   });
 }
 

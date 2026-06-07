@@ -3,15 +3,15 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.orm import Session
 
-from ..auth import get_db, require_admin, require_auth
-from ..models import MissedPickupReport, User
-from ..schemas import (
+from auth import get_db, require_admin, require_auth
+from models import MissedPickupReport, User
+from schemas import (
     MissedPickupReportCreateRequest,
     MissedPickupReportEnvelope,
     MissedPickupReportPayload,
     MissedPickupReportStatusUpdateRequest,
 )
-from ..services import serialize_missed_report
+from services import serialize_missed_report
 
 router = APIRouter(prefix="/api/missed-pickups", tags=["Missed Pickups"])
 
@@ -108,11 +108,10 @@ def update_missed_pickup_status(
 @router.delete("/{report_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_missed_pickup(
     report_id: int,
-    current_user_obj: User = Depends(require_auth),
+    admin_user: User = Depends(require_admin),
     db: Session = Depends(get_db),
 ) -> Response:
     report = get_report_or_404(db, report_id)
-    ensure_report_access(report, current_user_obj)
     db.delete(report)
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)

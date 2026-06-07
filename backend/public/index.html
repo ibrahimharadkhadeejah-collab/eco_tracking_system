@@ -7,6 +7,17 @@
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
   <body>
+    <script>
+      // If no auth token present, send the user to the login page first
+      try {
+        const token = localStorage.getItem('gw_token');
+        if (!token) {
+          window.location.replace('/login.html');
+        }
+      } catch (e) {
+        // ignore errors (e.g. privacy settings) and let the page load
+      }
+    </script>
     <header class="hero">
       <nav class="nav shell nav-panel">
         <a class="brand" href="/">

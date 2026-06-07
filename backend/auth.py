@@ -5,10 +5,10 @@ import jwt
 from fastapi import Depends, HTTPException, Header, status
 from sqlalchemy.orm import Session
 
-from .models import User
-from .security import create_gw_token, verify_gw_token
+from models import User
+from security import create_gw_token, verify_gw_token
 
-from .db import SessionLocal
+from db import SessionLocal
 
 
 def get_db():

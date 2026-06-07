@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/api_client.dart';
 import '../models/models.dart';
@@ -81,6 +82,57 @@ class AuthProvider extends ChangeNotifier {
         'address': address,
         'zone': zone,
         'password': password,
+      });
+
+      final token = response['token'] as String?;
+      if (token != null) {
+        await _saveToken(token);
+      }
+
+      _user = User.fromJson(response['user']);
+      _loading = false;
+      notifyListeners();
+      return true;
+    } on ApiException catch (e) {
+      _error = e.message;
+      _loading = false;
+      notifyListeners();
+      return false;
+    } catch (e) {
+      _error = '$e';
+      _loading = false;
+      notifyListeners();
+      return false;
+    }
+  }
+
+  Future<bool> googleSignIn() async {
+    _loading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      final googleSignIn = GoogleSignIn(
+        clientId: '333425128444-l3fh933h043s04knbgpgnfmsgitqg8k9.apps.googleusercontent.com',
+      );
+      final account = await googleSignIn.signIn();
+
+      if (account == null) {
+        _loading = false;
+        notifyListeners();
+        return false;
+      }
+
+      final auth = await account.authentication;
+      if (auth.idToken == null) {
+        _error = 'Failed to get Google authentication token.';
+        _loading = false;
+        notifyListeners();
+        return false;
+      }
+
+      final response = await apiClient.post('/api/auth/google', {
+        'idToken': auth.idToken,
       });
 
       final token = response['token'] as String?;

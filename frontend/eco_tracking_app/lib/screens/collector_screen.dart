@@ -39,10 +39,16 @@ class _CollectorScreenState extends State<CollectorScreen> {
           final dayOfWeek = a['dayOfWeek'] ?? '';
           final startTime = a['startTime'] ?? '';
 
+          final lat = a['latitude'];
+          final lng = a['longitude'];
+          final position = (lat != null && lng != null)
+              ? LatLng((lat as num).toDouble(), (lng as num).toDouble())
+              : _defaultCenter;
+
           _markers.add(
             Marker(
               markerId: MarkerId('truck_${a['id']}'),
-              position: _defaultCenter,
+              position: position,
               infoWindow: InfoWindow(
                 title: '$vehicleType - $plate',
                 snippet: '$zone | $dayOfWeek $startTime',

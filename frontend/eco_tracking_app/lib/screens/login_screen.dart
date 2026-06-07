@@ -75,15 +75,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if (!mounted) return;
 
-    if (success) {
-      setState(() => _isRegisterMode = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Account created successfully. You can now log in.'),
-          backgroundColor: Colors.green,
-        ),
-      );
-    } else {
+      if (success) {
+        if (!mounted) return;
+        final user = authProvider.user;
+        if (user?.isAdmin == true) {
+          Navigator.pushReplacementNamed(context, '/admin');
+        } else {
+          Navigator.pushReplacementNamed(context, '/home');
+        }
+      } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(authProvider.error ?? 'Registration failed.'),
@@ -174,7 +174,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 16),
                       DropdownButtonFormField<String>(
-                        initialValue: _selectedZone,
+                        value: _selectedZone,
                         decoration: const InputDecoration(
                           labelText: 'Zone / Area',
                           prefixIcon: Icon(Icons.location_on_outlined),
@@ -279,6 +279,67 @@ class _LoginScreenState extends State<LoginScreen> {
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        const Expanded(child: Divider()),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Text(
+                            'or',
+                            style: TextStyle(color: Colors.grey[500]),
+                          ),
+                        ),
+                        const Expanded(child: Divider()),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Consumer<AuthProvider>(
+                      builder: (context, provider, _) {
+                        return OutlinedButton.icon(
+                          onPressed: provider.loading
+                              ? null
+                              : () async {
+                                  final authProvider =
+                                      context.read<AuthProvider>();
+                                  final success =
+                                      await authProvider.googleSignIn();
+                                  if (!context.mounted) return;
+                                  if (success) {
+                                    final user = authProvider.user;
+                                    if (user?.isAdmin == true) {
+                                      Navigator.pushReplacementNamed(
+                                          context, '/admin');
+                                    } else {
+                                      Navigator.pushReplacementNamed(
+                                          context, '/home');
+                                    }
+                                  } else {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          authProvider.error ??
+                                              'Google sign in failed.',
+                                        ),
+                                        backgroundColor: Colors.red,
+                                      ),
+                                    );
+                                  }
+                                },
+                          icon: const Icon(Icons.login, color: Colors.grey),
+                          label: const Text('Sign in with Google'),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.black87,
+                            side: BorderSide(color: Colors.grey[400]!),
+                            padding:
+                                const EdgeInsets.symmetric(vertical: 14),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
                         );
                       },
                     ),

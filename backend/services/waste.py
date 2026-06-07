@@ -4,7 +4,7 @@ from fastapi import HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from ..models import WasteType
+from models import WasteType
 
 
 def resolve_waste_type_id(session: Session, waste_type_name: str) -> int:

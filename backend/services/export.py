@@ -2,12 +2,12 @@ import csv
 import io
 from typing import List
 
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response
 
-from ..models import PickupRequest
+from models import PickupRequest
 
 
-def build_request_export(rows: List[PickupRequest]) -> StreamingResponse:
+def build_request_export(rows: List[PickupRequest]) -> Response:
     output = io.StringIO()
     writer = csv.writer(output)
     writer.writerow(
@@ -42,8 +42,8 @@ def build_request_export(rows: List[PickupRequest]) -> StreamingResponse:
             ]
         )
     output.seek(0)
-    return StreamingResponse(
-        output,
+    return Response(
+        content=output.getvalue(),
         media_type="text/csv",
         headers={
             "Content-Disposition": "attachment; filename=pickup-requests.csv"

@@ -24,11 +24,11 @@
     <main class="shell page-grid">
       <section class="subpage-hero">
         <div>
-          <p class="eyebrow green">Resident And Admin Access</p>
-          <h1 class="page-title">Sign in to manage requests and schedules.</h1>
+          <p class="eyebrow green">Resident Access</p>
+          <h1 class="page-title">Sign in to submit and track pickup requests.</h1>
           <p class="page-copy">
-            Residents can log in to submit and track pickup requests. Admin users can manage requests,
-            collection schedules, and delivery notifications.
+            Residents can log in to submit requests, view schedules, and manage their service history.
+            Admin users should use the dedicated admin login page.
           </p>
         </div>
         <div class="mini-card">
@@ -58,6 +58,24 @@
               <input type="password" name="password" placeholder="Enter your password" required />
             </label>
             <button class="button primary full-span" type="submit">Login</button>
+            <a class="button ghost full-span" href="/admin_login.html">Admin login</a>
+            <div class="divider full-span"><span>or</span></div>
+            <div id="g_id_onload"
+                 data-client_id="333425128444-l3fh933h043s04knbgpgnfmsgitqg8k9.apps.googleusercontent.com"
+                 data-context="signin"
+                 data-ux_mode="popup"
+                 data-callback="handleGoogleCredentialResponse"
+                 data-auto_prompt="false">
+            </div>
+            <div class="g_id_signin full-span"
+                 data-type="standard"
+                 data-size="large"
+                 data-theme="outline"
+                 data-text="sign_in_with"
+                 data-shape="rectangular"
+                 data-logo_alignment="left"
+                 data-width="300">
+            </div>
           </form>
           <p id="loginMessage" class="message"></p>
         </article>
@@ -107,6 +125,7 @@
       </section>
     </main>
 
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="/js/api.js"></script>
     <script src="/js/login.js"></script>
   </body>

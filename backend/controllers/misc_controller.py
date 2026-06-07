@@ -4,8 +4,8 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session, joinedload
 
-from ..auth import get_current_user, get_db
-from ..models import (
+from auth import get_current_user, get_db
+from models import (
     Announcement,
     CollectionSchedule,
     Notification,
@@ -15,14 +15,14 @@ from ..models import (
     WasteType,
     WeatherAlert,
 )
-from ..schemas import (
+from schemas import (
     AnnouncementPayload,
     HealthResponse,
     TruckAssignmentPayload,
     WasteTypePayload,
     WeatherAlertPayload,
 )
-from ..services import (
+from services import (
     enrich_schedule_payload,
     filter_weather_by_zone,
     format_weather_notification,

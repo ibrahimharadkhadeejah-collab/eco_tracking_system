@@ -3,16 +3,16 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.orm import Session, joinedload
 
-from ..auth import get_db, require_admin, require_auth
-from ..models import PickupRequest, User
-from ..schemas import (
+from auth import get_db, require_admin, require_auth
+from models import PickupRequest, User
+from schemas import (
     PickupRequestCreateRequest,
     PickupRequestEnvelope,
     PickupRequestPayload,
     PickupRequestStatusUpdateRequest,
     PickupRequestUpdateRequest,
 )
-from ..services import build_request_export, resolve_waste_type_id, serialize_request
+from services import build_request_export, resolve_waste_type_id, serialize_request
 
 router = APIRouter(prefix="/api/requests", tags=["Pickup Requests"])
 
@@ -110,14 +110,6 @@ def create_request(
 
     waste_type_id = resolve_waste_type_id(db, payload.wasteType.strip())
 
-    current_user_obj.full_name = payload.name.strip() or current_user_obj.full_name
-    current_user_obj.phone = payload.phone.strip() or current_user_obj.phone
-    current_user_obj.address = payload.address.strip() or current_user_obj.address
-    current_user_obj.zone = payload.zone.strip() or current_user_obj.zone
-    db.add(current_user_obj)
-    db.commit()
-    db.refresh(current_user_obj)
-
     request_record = PickupRequest(
         user_id=current_user_obj.id,
         waste_type_id=waste_type_id,
@@ -161,16 +153,6 @@ def update_request(
     if payload.photoDataUrl is not None:
         request_obj.photo_data_url = payload.photoDataUrl.strip() or None
 
-    if payload.name:
-        request_obj.user.full_name = payload.name.strip()
-    if payload.phone:
-        request_obj.user.phone = payload.phone.strip()
-    if payload.address:
-        request_obj.user.address = payload.address.strip()
-    if payload.zone:
-        request_obj.user.zone = payload.zone.strip()
-
-    db.add(request_obj.user)
     db.add(request_obj)
     db.commit()
 

@@ -31,13 +31,23 @@ class DashboardProvider extends ChangeNotifier {
         apiClient.get('/api/schedules?includeInactive=true'),
         apiClient.get('/api/missed-pickups'),
         apiClient.get('/api/schedule-exceptions?includeInactive=true'),
-      ]);
+      ], eagerError: false);
 
-      _dashboard = Dashboard.fromJson(results[0]);
-      _requests = (results[1] as List).map((e) => PickupRequest.fromJson(e)).toList();
-      _schedules = (results[2] as List).map((e) => Schedule.fromJson(e)).toList();
-      _missedReports = (results[3] as List).map((e) => MissedPickup.fromJson(e)).toList();
-      _exceptions = (results[4] as List).map((e) => ScheduleException.fromJson(e)).toList();
+      if (results[0] != null) {
+        _dashboard = Dashboard.fromJson(results[0]);
+      }
+      if (results[1] is List) {
+        _requests = (results[1] as List).map((e) => PickupRequest.fromJson(e)).toList();
+      }
+      if (results[2] is List) {
+        _schedules = (results[2] as List).map((e) => Schedule.fromJson(e)).toList();
+      }
+      if (results[3] is List) {
+        _missedReports = (results[3] as List).map((e) => MissedPickup.fromJson(e)).toList();
+      }
+      if (results[4] is List) {
+        _exceptions = (results[4] as List).map((e) => ScheduleException.fromJson(e)).toList();
+      }
     } on ApiException catch (e) {
       _error = e.message;
     } catch (e) {

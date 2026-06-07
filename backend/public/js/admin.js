@@ -88,7 +88,7 @@ function renderAdminGate(user) {
           <strong>Admin login required</strong>
           <p class="muted">Sign in as an admin to manage requests, reports, and schedules.</p>
         </div>
-        <a class="button primary" href="/login.html">Go to Login</a>
+        <a class="button primary" href="/admin_login.html">Go to Admin Login</a>
       </div>
     `;
     return false;
@@ -122,8 +122,8 @@ function renderAdminGate(user) {
   document
     .querySelector("#adminLogoutButton")
     .addEventListener("click", async () => {
-      await window.api.post("/api/auth/logout", {});
-      window.location.reload();
+      await window.api.logout();
+      window.location.replace("/admin_login.html");
     });
 
   return true;

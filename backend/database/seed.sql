@@ -1,8 +1,8 @@
 INSERT INTO users (full_name, phone, email, address, zone, password_hash, role)
 VALUES
-  ('Maria Santos', '09171234567', 'maria@example.com', 'Block 6, Green Park Homes', 'North Zone', 'plain:Resident123!', 'resident'),
-  ('Jose Rivera', '09179876543', 'jose@example.com', 'Purok 2, Riverside', 'South Zone', 'plain:Resident123!', 'resident'),
-  ('Admin User', '09990000000', 'admin@eco.local', 'Municipal Environment Office', 'Central Office', 'plain:Admin123!', 'admin')
+  ('Maria Santos', '09171234567', 'maria@example.com', 'Block 6, Green Park Homes', 'North Zone', 'scrypt$a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6$65b49779ca96b3afeb9f5b9a9db2bcca9378407cc18adbb23be2f0aa39296f64cff8a70736b4438aafc97795ce3a9dd8db9e2a1252b2897f2129f78fcae695a9', 'resident'),
+  ('Jose Rivera', '09179876543', 'jose@example.com', 'Purok 2, Riverside', 'South Zone', 'scrypt$a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6$65b49779ca96b3afeb9f5b9a9db2bcca9378407cc18adbb23be2f0aa39296f64cff8a70736b4438aafc97795ce3a9dd8db9e2a1252b2897f2129f78fcae695a9', 'resident'),
+  ('Admin User', '09990000000', 'admin@eco.local', 'Municipal Environment Office', 'Central Office', 'scrypt$a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6$ab10d0ac6f3f7b24f958ee7d56580f55c543edf632f744f0c609e63908ac57d66f94863effc2a814d7ef640dd46ff1c35387bf2f33638ff81e4a8cfce261db57', 'admin')
 ON CONFLICT (phone) DO NOTHING;
 
 INSERT INTO waste_types (name, description, preparation_notes)

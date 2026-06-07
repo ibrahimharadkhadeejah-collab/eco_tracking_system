@@ -32,8 +32,21 @@ class _PaymentScreenState extends State<PaymentScreen> {
     setState(() => _isProcessing = true);
 
     try {
+      final amount = double.tryParse(_amountController.text);
+      if (amount == null || amount <= 0) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Please enter a valid amount.'),
+            backgroundColor: Colors.red,
+          ),
+        );
+        setState(() => _isProcessing = false);
+        return;
+      }
+
       final paymentData = {
-        'amount': double.parse(_amountController.text),
+        'amount': amount,
         'currency': 'PHP',
         'payment_method_type': _selectedMethod,
         'billing': {

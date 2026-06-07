@@ -28,9 +28,6 @@ BEGIN
   END IF;
 END $$;
 
-ALTER TABLE collection_schedules
-  ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
-
 CREATE TABLE IF NOT EXISTS notification_delivery_logs (
   id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   notification_id INT REFERENCES notifications(id) ON DELETE CASCADE,

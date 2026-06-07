@@ -5,7 +5,6 @@ import '../providers/auth_provider.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common_widgets.dart';
-import 'login_screen.dart';
 
 class RequestScreen extends StatefulWidget {
   const RequestScreen({super.key});
@@ -197,10 +196,7 @@ class _RequestScreenState extends State<RequestScreen> {
             const Text('Create an account or sign in before submitting.'),
             const SizedBox(height: 24),
             ElevatedButton(
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const LoginScreen()),
-              ),
+              onPressed: () => Navigator.pushReplacementNamed(context, '/'),
               child: const Text('Login or Register'),
             ),
           ],
@@ -286,7 +282,7 @@ class _RequestScreenState extends State<RequestScreen> {
                     ),
                     const SizedBox(height: 12),
                     DropdownButtonFormField<String>(
-                      initialValue: _selectedZone,
+                      value: _selectedZone,
                       decoration: const InputDecoration(
                         labelText: 'Zone / Area',
                       ),
@@ -300,7 +296,7 @@ class _RequestScreenState extends State<RequestScreen> {
                     ),
                     const SizedBox(height: 12),
                     DropdownButtonFormField<String>(
-                      initialValue: _selectedWasteType,
+                      value: _selectedWasteType,
                       decoration: const InputDecoration(
                         labelText: 'Waste Type',
                       ),
@@ -400,7 +396,7 @@ class _RequestScreenState extends State<RequestScreen> {
                   ),
                   const SizedBox(height: 16),
                   DropdownButtonFormField<String>(
-                    initialValue: _missedIssueType,
+                    value: _missedIssueType,
                     decoration: const InputDecoration(labelText: 'Issue Type'),
                     items: AppConstants.issueTypes
                         .map((i) => DropdownMenuItem(value: i, child: Text(i)))

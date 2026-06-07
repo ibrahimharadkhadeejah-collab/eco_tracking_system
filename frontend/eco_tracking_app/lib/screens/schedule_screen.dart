@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide Notification;
+import 'package:flutter/material.dart';
 import '../services/api_client.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
@@ -13,7 +13,7 @@ class ScheduleScreen extends StatefulWidget {
 
 class _ScheduleScreenState extends State<ScheduleScreen> {
   List<Schedule> _schedules = [];
-  List<Notification> _notifications = [];
+  List<AppNotification> _notifications = [];
   List<ScheduleException> _exceptions = [];
   String? _selectedZone;
   bool _loading = true;
@@ -51,7 +51,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
             [];
         _notifications =
             (responses[1] as List?)
-                ?.map((e) => Notification.fromJson(e))
+                ?.map((e) => AppNotification.fromJson(e))
                 .toList() ??
             [];
         _exceptions =
@@ -78,7 +78,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
           Padding(
             padding: const EdgeInsets.all(16),
             child: DropdownButtonFormField<String>(
-              initialValue: _selectedZone,
+              value: _selectedZone,
               decoration: const InputDecoration(
                 labelText: 'Zone',
                 prefixIcon: Icon(Icons.location_on),

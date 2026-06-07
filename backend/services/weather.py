@@ -2,7 +2,7 @@ from typing import Optional
 
 from sqlalchemy import func
 
-from ..models import WeatherAlert
+from models import WeatherAlert
 
 
 def filter_weather_by_zone(query, zone: Optional[str]):

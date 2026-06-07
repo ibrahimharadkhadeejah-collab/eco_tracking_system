@@ -1,7 +1,7 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 
-from ..models import (
+from models import (
     Announcement,
     CollectionSchedule,
     MissedPickupReport,
@@ -25,7 +25,7 @@ DAY_INDEX = {
 
 
 def get_next_collection_date(day_of_week: str, start_time_obj) -> datetime:
-    now = datetime.now()
+    now = datetime.now(timezone.utc)
     target_day = DAY_INDEX.get(day_of_week)
     if target_day is None:
         return now
@@ -59,6 +59,7 @@ def serialize_user(user: User) -> dict:
         "zone": user.zone,
         "role": user.role,
         "createdAt": user.created_at.isoformat() if user.created_at else None,
+        "updatedAt": user.updated_at.isoformat() if user.updated_at else None,
     }
 
 
@@ -80,7 +81,7 @@ def enrich_schedule_payload(schedule: CollectionSchedule) -> dict:
         schedule.day_of_week,
         schedule.start_time,
     )
-    days_until_collection = (next_collection_date.date() - datetime.now().date()).days
+    days_until_collection = (next_collection_date.date() - datetime.now(timezone.utc).date()).days
     payload.update(
         {
             "nextCollectionDate": next_collection_date.isoformat(),

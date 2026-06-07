@@ -119,7 +119,7 @@ class CommonWidgets {
             title,
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
-          ?trailing,
+          if (trailing != null) trailing,
         ],
       ),
     );

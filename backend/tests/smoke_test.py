@@ -15,13 +15,16 @@ os.environ["DATABASE_URL"] = f"sqlite:///{DB_PATH.as_posix()}"
 os.environ["SESSION_SECRET"] = "milestone-2-test-secret"
 os.environ["JWT_SECRET"] = "milestone-2-test-jwt-secret-32bytes!"
 
+BACKEND_DIR = ROOT_DIR / "backend"
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
 
-from backend.db import Base, SessionLocal, engine
-from backend.main import app
-from backend.models import User, WasteType
-from backend.security import hash_password
+from db import Base, SessionLocal, engine
+from main import app
+from models import User, WasteType
+from security import hash_password
 
 
 def seed_data() -> None:
@@ -198,11 +201,10 @@ def main() -> None:
         print("Smoke test passed.")
     finally:
         engine.dispose()
-        if DB_PATH.exists():
-            try:
-                DB_PATH.unlink()
-            except PermissionError:
-                pass
+        try:
+            DB_PATH.unlink(missing_ok=True)
+        except PermissionError:
+            pass
 
 
 if __name__ == "__main__":
